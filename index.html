@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kindness Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="tracker-panel" aria-labelledby="app-title">
+        <div class="kingdom-orbit" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="intro">
+          <p class="eyebrow">Kind Kingdom</p>
+          <h1 id="app-title">Kindness Tracker</h1>
+          <p class="intro-copy">Type the game you played, reflect on what it taught you, and watch your kindness powers grow.</p>
+        </div>
+
+        <form id="kindness-form" class="entry-form" novalidate>
+          <label class="field">
+            <span>What game did you play?</span>
+            <input
+              id="game-input"
+              name="game"
+              type="text"
+              autocomplete="off"
+              placeholder="Example: I played the gratitude game"
+              required
+            />
+          </label>
+
+          <div id="suggestion-box" class="suggestion-box" hidden>
+            <div class="suggestion-copy">
+              <span class="suggestion-label">Smart match</span>
+              <strong id="suggestion-text">Did you mean Feeling Forest?</strong>
+            </div>
+            <div class="suggestion-actions">
+              <button type="button" id="accept-suggestion" class="ghost-button">Use this match</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>What did you learn from the game?</span>
+            <textarea
+              id="learning-input"
+              name="learning"
+              rows="3"
+              placeholder="Example: I learned that listening first can help someone feel understood."
+              required
+            ></textarea>
+          </label>
+
+          <label class="field compact-field">
+            <span>How will you use that lesson next time?</span>
+            <textarea
+              id="next-step-input"
+              name="nextStep"
+              rows="3"
+              placeholder="Example: I will pause, notice feelings, and choose kinder words."
+              required
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>What kind action did you do?</span>
+            <textarea
+              id="action-input"
+              name="action"
+              rows="4"
+              placeholder="Example: I helped a classmate feel included at recess."
+              required
+            ></textarea>
+          </label>
+
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+          <button class="submit-button" type="submit">
+            <span>Track Kindness</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="dashboard-workspace" aria-label="Kindness dashboard">
+        <nav class="side-tabs" aria-label="Dashboard sections">
+          <button class="tab-button active" type="button" data-tab="summary">Summary</button>
+          <button class="tab-button" type="button" data-tab="scores">Scores</button>
+          <button class="tab-button" type="button" data-tab="growth">Growth</button>
+          <button class="tab-button" type="button" data-tab="entries">Entries</button>
+        </nav>
+
+        <section class="dashboard" aria-live="polite">
+          <div class="tab-panel active" data-panel="summary">
+            <article class="result-card primary-result">
+              <div>
+                <p class="card-label">Matched Game</p>
+                <h2 id="detected-game">Waiting for entry</h2>
+              </div>
+              <div id="badge" class="badge" hidden>Kindness Star</div>
+            </article>
+
+            <article class="result-card">
+              <p class="card-label">Skills Practiced</p>
+              <div id="skills-list" class="skills-list">
+                <span>Submit an action to see skills.</span>
+              </div>
+            </article>
+
+            <article class="result-card reflection-card">
+              <p class="card-label">Learning Reflection</p>
+              <p id="learning-summary" class="learning-summary">Your reflection will appear here after you submit.</p>
+            </article>
+          </div>
+
+          <div class="tab-panel" data-panel="scores">
+            <article class="result-card">
+              <div class="card-header">
+                <p class="card-label">Kindness Scores</p>
+                <span id="entry-count">0 entries</span>
+              </div>
+              <div id="score-bars" class="score-bars"></div>
+            </article>
+          </div>
+
+          <div class="tab-panel" data-panel="growth">
+            <article class="result-card">
+              <div class="card-header">
+                <p class="card-label">Weekly Growth</p>
+                <button id="clear-data" class="clear-button" type="button">Clear All</button>
+              </div>
+              <div id="growth-chart" class="growth-chart" aria-label="Weekly kindness growth chart"></div>
+            </article>
+          </div>
+
+          <div class="tab-panel" data-panel="entries">
+            <article class="result-card history-card">
+              <div class="card-header">
+                <p class="card-label">Kindness Log</p>
+                <span>Remove entries anytime</span>
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
